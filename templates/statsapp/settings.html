@@ -1,0 +1,19 @@
+{% extends "statsapp/base.html" %}
+{% block title %}Настройки{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Настройки интерфейса</h2>
+  <form method="post">{% csrf_token %}
+    <p><label>Тема:
+      <select name="theme">
+        <option value="light" {% if profile.theme == "light" %}selected{% endif %}>Светлая</option>
+        <option value="dark" {% if profile.theme == "dark" %}selected{% endif %}>Тёмная</option>
+      </select>
+    </label></p>
+    <p><label>Интервалов гистограммы по умолчанию (2–20):
+      <input type="number" name="default_bins" value="{{ profile.default_bins }}" min="2" max="20">
+    </label></p>
+    <button class="btn" type="submit">Сохранить</button>
+  </form>
+</div>
+{% endblock %}

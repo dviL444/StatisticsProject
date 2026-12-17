@@ -1,0 +1,38 @@
+{% extends "statsapp/base.html" %}
+{% block title %}{{ dataset.name }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>{{ dataset.name }}</h2>
+  <p>Создан: {{ dataset.created_at|date:"d.m.Y H:i" }}; значений: {{ dataset.count }}; seed: {{ dataset.seed }}; диапазон: [{{ dataset.low }}; {{ dataset.high }}].</p>
+  <p>Теги: {% for t in dataset.tags.all %}{{ t.name }}{% if not forloop.last %}, {% endif %}{% empty %}нет{% endfor %}</p>
+  <div class="stats">
+    <div class="stat">Среднее<b>{{ dataset.statistic.mean|floatformat:4 }}</b></div>
+    <div class="stat">Дисперсия<b>{{ dataset.statistic.variance|floatformat:4 }}</b></div>
+    <div class="stat">Медиана<b>{{ dataset.statistic.median|floatformat:4 }}</b></div>
+  </div>
+</div>
+<div class="card">
+  <form method="get" style="margin-bottom:8px;">
+    <label>Число интервалов: <input type="number" name="bins" value="{{ bins }}" min="2" max="20"></label>
+    <button class="btn" type="submit">Перестроить</button>
+  </form>
+  <div class="chart">
+    {% for b in bars %}
+    <div class="bar-wrap">
+      <div class="bar" style="height:{{ b.width }}%" title="{{ b.count }}"></div>
+      <div class="bar-label">{{ b.label }}<br>({{ b.count }})</div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+<div class="card">
+  <h3>Значения</h3>
+  <table>
+    <tr>{% for p in dataset.points.all|slice:":30" %}<td>{{ p.value }}</td>{% endfor %}</tr>
+  </table>
+  <form method="post" action="{% url 'dataset_delete' dataset.pk %}" style="margin-top:12px;">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">Удалить набор</button>
+  </form>
+</div>
+{% endblock %}

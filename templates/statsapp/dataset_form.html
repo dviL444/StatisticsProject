@@ -1,0 +1,16 @@
+{% extends "statsapp/base.html" %}
+{% block title %}Новый набор{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Создать набор данных</h2>
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  <form method="post">{% csrf_token %}
+    <p><label>Название: <input type="text" name="name" required></label></p>
+    <p><label>Количество значений (>= 2): <input type="number" name="count" value="20" min="2"></label></p>
+    <p><label>Seed: <input type="number" name="seed" value="42"></label></p>
+    <p><label>Нижняя граница: <input type="number" step="any" name="low" value="0"></label></p>
+    <p><label>Верхняя граница: <input type="number" step="any" name="high" value="100"></label></p>
+    <button class="btn" type="submit">Создать</button>
+  </form>
+</div>
+{% endblock %}

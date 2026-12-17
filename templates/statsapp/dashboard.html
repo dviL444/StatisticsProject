@@ -1,0 +1,37 @@
+{% extends "statsapp/base.html" %}
+{% block title %}Панель{% endblock %}
+{% block content %}
+<div class="card">
+  <form method="get" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+    <label>Поиск по названию: <input type="text" name="q" value="{{ q }}"></label>
+    <label>Сортировка:
+      <select name="sort" onchange="this.form.submit()">
+        <option value="-created_at" {% if sort == "-created_at" %}selected{% endif %}>Новые сначала</option>
+        <option value="created_at" {% if sort == "created_at" %}selected{% endif %}>Старые сначала</option>
+        <option value="name" {% if sort == "name" %}selected{% endif %}>По названию (А-Я)</option>
+        <option value="-name" {% if sort == "-name" %}selected{% endif %}>По названию (Я-А)</option>
+        <option value="-count" {% if sort == "-count" %}selected{% endif %}>По размеру (убыв.)</option>
+        <option value="count" {% if sort == "count" %}selected{% endif %}>По размеру (возр.)</option>
+      </select>
+    </label>
+    <button class="btn" type="submit">Применить</button>
+  </form>
+</div>
+<div class="card">
+  <p>Всего наборов: <b>{{ total }}</b></p>
+  <table>
+    <tr><th>Название</th><th>Число значений</th><th>Создан</th><th>Теги</th><th></th></tr>
+    {% for ds in datasets %}
+    <tr>
+      <td><a href="{% url 'dataset_detail' ds.pk %}">{{ ds.name }}</a></td>
+      <td>{{ ds.count }}</td>
+      <td>{{ ds.created_at|date:"d.m.Y H:i" }}</td>
+      <td>{% for t in ds.tags.all %}{{ t.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+      <td><a class="btn btn-secondary" href="{% url 'dataset_detail' ds.pk %}">Открыть</a></td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">Наборы данных не найдены.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru" data-theme="{{ profile.theme|default:'light' }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Статистическая обработка{% endblock %}</title>
+<style>
+:root { --bg:#f5f7fb; --card:#ffffff; --text:#1f2937; --muted:#6b7280; --accent:#2563eb; --border:#d1d5db; }
+html[data-theme="dark"] { --bg:#111827; --card:#1f2937; --text:#f9fafb; --muted:#9ca3af; --accent:#60a5fa; --border:#374151; }
+body { margin:0; font-family: Arial, Helvetica, sans-serif; background:var(--bg); color:var(--text); }
+header { background:var(--card); border-bottom:1px solid var(--border); padding:14px 24px; display:flex; align-items:center; gap:20px; }
+header h1 { font-size:20px; margin:0; flex:1; }
+nav a { color:var(--accent); text-decoration:none; margin-left:16px; font-weight:600; }
+main { max-width:1100px; margin:24px auto; padding:0 16px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px; margin-bottom:16px; }
+table { width:100%; border-collapse:collapse; }
+th, td { border-bottom:1px solid var(--border); padding:8px; text-align:left; }
+th { color:var(--muted); font-weight:600; }
+.btn { display:inline-block; background:var(--accent); color:#fff; padding:8px 14px; border-radius:6px; text-decoration:none; border:0; cursor:pointer; }
+.btn-secondary { background:#6b7280; }
+.btn-danger { background:#dc2626; }
+input, select { padding:8px; border:1px solid var(--border); border-radius:6px; background:var(--card); color:var(--text); }
+.error { background:#fee2e2; color:#991b1b; padding:10px; border-radius:6px; margin-bottom:12px; }
+.stats { display:flex; gap:16px; flex-wrap:wrap; }
+.stat { flex:1; min-width:160px; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px; }
+.stat b { display:block; font-size:22px; }
+.chart { display:flex; align-items:flex-end; gap:10px; height:220px; margin-top:12px; }
+.bar-wrap { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; }
+.bar { width:70%; background:var(--accent); border-radius:4px 4px 0 0; }
+.bar-label { font-size:11px; color:var(--muted); margin-top:4px; text-align:center; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Система статистической обработки</h1>
+  <nav>
+    <a href="{% url 'dashboard' %}">Панель</a>
+    <a href="{% url 'dataset_create' %}">Новый набор</a>
+    <a href="{% url 'settings' %}">Настройки</a>
+  </nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+</body>
+</html>
