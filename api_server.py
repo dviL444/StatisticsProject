@@ -5,6 +5,7 @@ from data_generator import generate_data
 from statistics_module import calculate_statistics
 from visualization_module import text_histogram
 
+
 class Handler(BaseHTTPRequestHandler):
     def _send(self, code, payload):
         data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
@@ -43,6 +44,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def log_message(self, fmt, *args):
         pass
+
 
 if __name__ == "__main__":
     server = HTTPServer(("127.0.0.1", 8000), Handler)

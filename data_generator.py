@@ -1,6 +1,7 @@
 # Модуль генерации данных
 import random
 
+
 def generate_data(count=20, seed=42, low=0.0, high=100.0):
     """Генерирует count случайных вещественных чисел в диапазоне [low, high]."""
     if count <= 0:
