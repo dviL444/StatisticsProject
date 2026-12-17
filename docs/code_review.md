@@ -23,3 +23,6 @@
 ## ЛР5 (Django-проект)
 Команда: `python -m flake8 --max-line-length=100 --exclude=migrations,db.sqlite3,__pycache__ .`
 Исходно выявлены замечания E302 в manage.py, statsapp/apps.py, statsapp/models.py и F401 (неиспользуемый импорт DataPoint) в statsapp/tests.py. Замечания исправлены; повторная проверка — **0 ошибок**. Соблюдаются соглашения PEP 8, имена моделей и полей соответствуют предметной области, код разделён на models / services / serializers / views_api / views_web.
+
+## ЛР7 (интеграция с CRM)
+Команда: `python -m flake8 --max-line-length=100 crm_client.py crm_mock_server.py` — **0 ошибок**. Имена функций и переменных соответствуют назначению, запросы к API вынесены в отдельные функции, ошибки соединения обрабатываются через try/except (requests.RequestException), секреты вынесены в config.json.

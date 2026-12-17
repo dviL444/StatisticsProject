@@ -1,3 +1,4 @@
 Django>=6.1
 djangorestframework>=3.18
 psycopg2-binary
+requests>=2.31

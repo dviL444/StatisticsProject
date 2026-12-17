@@ -1,0 +1,7 @@
+{
+  "crm_url": "http://127.0.0.1:8080",
+  "api_key": "test-token",
+  "lead_query": "Сделка",
+  "dataset_name": "Утренняя активность",
+  "timeout": 5
+}
